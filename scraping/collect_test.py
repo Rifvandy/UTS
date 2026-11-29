@@ -11,12 +11,12 @@ MODE = "test"           # "train" = data training, "test" = calon data test
 
 if MODE == "train":
     TARGET_PER_LABEL = 200              # 10 label x 200 = sekitar 2000 artikel
-    OUTPUT = "berita_bersih.csv"
+    OUTPUT = "data/berita_bersih.csv"
     TRAIN_FILE = None                   # tidak ada yang dikecualikan
 else:
-    TARGET_PER_LABEL = 30               # 10 label x 30 = sekitar 300 artikel
-    OUTPUT = "berita_kandidat.csv"
-    TRAIN_FILE = "berita_bersih.csv"    # artikel training akan dilewati
+    TARGET_PER_LABEL = 30                # 10 label x 30 = sekitar 300 artikel
+    OUTPUT = "data/berita_kandidat.csv"
+    TRAIN_FILE = "data/berita_bersih.csv"    # artikel training akan dilewati
 
 MAX_PAGES = 99           # batas halaman pencarian per kata kunci
 SLEEP = 1                # jeda antar request (detik); naikkan ke 2-3 jika sering gagal
