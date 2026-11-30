@@ -1,50 +1,59 @@
-# Pengumpulan Berita Bencana
+# Klasifikasi Berita Bencana
 
-Proyek UTS NLP Kelompok 3 untuk mengumpulkan artikel berita berbahasa Indonesia dari Detik.com. Artikel dikelompokkan ke dalam kategori bencana dan disimpan sebagai file CSV.
+Proyek UTS NLP Kelompok 3. Artikel berita berbahasa Indonesia dari Detik.com dikumpulkan, dikelompokkan ke dalam 10 kategori bencana, lalu diolah menjadi fitur TF-IDF untuk tahap modeling.
 
-## Isi proyek
+Kategori: kebakaran, gempa, tsunami, banjir, longsor, karhutla, gunung meletus, puting beliung, cuaca ekstrem, dan kekeringan.
 
-- `collect.py` — mengumpulkan data untuk dataset utama (`berita_bersih.csv`), dengan target hingga 200 artikel per kategori.
-- `collect_test.py` — mengumpulkan kandidat data uji (`berita_kandidat.csv`), dengan target hingga 30 artikel per kategori. Artikel yang sudah ada di `berita_bersih.csv` akan dilewati.
-- `berita_bersih.csv` — dataset utama yang sudah dikumpulkan.
-- `berita_kandidat.csv` — dataset kandidat untuk pengujian yang sudah dikumpulkan.
+## Alur kerja
 
-Kategori berita: kebakaran, gempa, tsunami, banjir, longsor, karhutla, gunung meletus, puting beliung, cuaca ekstrem, dan kekeringan.
+| Tahap | Isi | Lokasi |
+| --- | --- | --- |
+| 1. Pengumpulan data | Scraping artikel dari Detik.com | `scraping/`, hasilnya di `data/` |
+| 2. EDA, pre-processing, feature engineering | Memahami data, memperbaiki label, membersihkan teks, membagi data, membuat TF-IDF | `preprocessing/` |
+| 3. Modeling | Melatih dan membandingkan model | belum ada di repo ini |
 
-## Persiapan
+## Struktur repo
 
-Pastikan Python sudah terpasang. Buka terminal di folder proyek, lalu buat dan aktifkan virtual environment:
+```
+UTS/
+├── data/
+│   ├── berita_bersih.csv        # data train mentah (2000 artikel)
+│   └── berita_kandidat.csv      # data test mentah (300 artikel)
+├── scraping/                    # skrip pengumpulan data
+├── preprocessing/
+│   ├── UTS_NLP_EDA_Preprocessing_FeatureEngineering_ringkas.ipynb
+│   └── keputusan_label.csv      # keputusan perbaikan label (wajib ada)
+├── hasil/                       # keluaran notebook, siap dipakai untuk modeling
+└── README.md
+```
+
+Data mentah tidak pernah diubah. Semua perbaikan disimpan sebagai file baru di `hasil/`.
+
+## Tahap 1: Pengumpulan data
+
+- `collect.py` mengumpulkan dataset utama (`berita_bersih.csv`), target hingga 200 artikel per kategori.
+- `collect_test.py` mengumpulkan kandidat data uji (`berita_kandidat.csv`), target hingga 30 artikel per kategori. Artikel yang sudah ada di `berita_bersih.csv` dilewati.
+
+Pengaturan jumlah target, jeda permintaan, dan batas halaman ada di bagian awal tiap skrip.
+
+Persiapan (PowerShell):
 
 ```powershell
 py -m venv venv
 .\venv\Scripts\Activate.ps1
-```
-
-Pasang pustaka yang diperlukan:
-
-```powershell
 python -m pip install requests pandas trafilatura beautifulsoup4
 ```
 
-## Menjalankan program
-
-Untuk mengumpulkan atau melanjutkan dataset utama:
+Menjalankan:
 
 ```powershell
 python collect.py
-```
-
-Untuk mengumpulkan atau melanjutkan kandidat data uji:
-
-```powershell
 python collect_test.py
 ```
 
-Program memerlukan koneksi internet. Proses pengumpulan dapat berjalan cukup lama. Jalankan dari folder proyek agar file CSV dibaca dan disimpan di lokasi yang benar. Program menyimpan kemajuan secara berkala dan dapat dilanjutkan dengan menjalankannya kembali.
+Program memerlukan koneksi internet dan dapat berjalan cukup lama. Kemajuan disimpan berkala, jadi proses bisa dilanjutkan dengan menjalankannya kembali. Jalankan dari folder tempat skrip dan file CSV berada agar file dibaca dan disimpan di lokasi yang benar.
 
-## Format dataset
-
-File CSV memiliki kolom berikut:
+Format dataset:
 
 | Kolom | Keterangan |
 | --- | --- |
@@ -54,8 +63,79 @@ File CSV memiliki kolom berikut:
 | `waktu` | Waktu yang tercantum pada hasil pencarian |
 | `label` | Kategori bencana artikel |
 
+## Tahap 2: EDA, pre-processing, dan feature engineering
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Rifvandy/UTS/blob/main/preprocessing/UTS_NLP_EDA_Preprocessing_FeatureEngineering_ringkas.ipynb)
+
+### Cara menjalankan di Google Colab
+
+1. Klik tombol **Open in Colab** di atas.
+2. Pilih **Runtime > Run all**.
+3. Notebook meng-clone repo ini sendiri, lalu membaca `data/berita_bersih.csv`, `data/berita_kandidat.csv`, dan `preprocessing/keputusan_label.csv`. Tidak ada file yang perlu di-upload manual.
+4. Hasil tersimpan di folder `hasil/` pada Colab (`/content/UTS/hasil`). Unduh dari panel file di sebelah kiri jika diperlukan.
+
+Perlu paket `pandas`, `numpy`, `scipy`, `scikit-learn`, `matplotlib`, dan `joblib`. Semuanya sudah tersedia di Colab.
+
+### Isi notebook
+
+1. **Setup**: mengambil repo dan memuat library.
+2. **EDA** pada data mentah: struktur dan kualitas data, panjang artikel per label, kanal sumber, dan kecocokan label dengan isi artikel.
+3. **Pre-processing**:
+   - perbaikan label berdasarkan `keputusan_label.csv` (`buang`, `ganti`, `biarkan`),
+   - pembersihan teks menjadi dua versi: `text_min` (minimal, untuk model transformer) dan `text_tfidf` (huruf kecil, tanpa tanda baca dan stopword, untuk model klasik),
+   - pembuangan teks yang lebih pendek dari `MIN_CHARS`,
+   - pembagian data train dan validasi 80:20 (stratified).
+4. **Feature engineering**: TF-IDF yang di-`fit` hanya pada data train, lalu diterapkan ke validasi dan test.
+5. **Penyimpanan hasil** ke folder `hasil/`.
+
+Kata negasi (`tidak`, `belum`, `bukan`) sengaja tidak dihapus sebagai stopword karena mengubah makna kalimat.
+
+### Pengaturan
+
+| Parameter | Nilai | Keterangan |
+| --- | --- | --- |
+| `SEED` | 42 | supaya hasil selalu sama |
+| `VAL_SIZE` | 0.2 | porsi validasi dari data train |
+| `MIN_CHARS` | 200 | teks yang lebih pendek dibuang |
+| `TFIDF_PARAMS` | `min_df=3, max_df=0.5, ngram_range=(1, 2)` | pengaturan TF-IDF |
+
+### File `keputusan_label.csv`
+
+Berisi keputusan per artikel yang dikunci dengan kolom `link`: `buang` (bukan berita bencana atau tidak membahas jenis bencana), `ganti` (isi jelas membahas jenis bencana lain, label baru ada di kolom `label_baru`), atau `biarkan`. Kolom `alasan` dan `sumber` mencatat dasar keputusan. Keputusan dibuat dengan aturan berbasis kata kunci pada judul lalu ditinjau ulang. Ini **bukan anotasi ahli**.
+
+### Ringkasan hasil
+
+| | Train | Validasi | Test |
+| --- | --- | --- | --- |
+| Artikel mentah | 2000 | - | 300 |
+| Dibuang saat perbaikan label | 280 | - | 17 |
+| Label diganti | 252 | - | 33 |
+| Setelah pre-processing | 1376 | 344 | 283 |
+
+Train dan validasi berasal dari 1720 artikel train yang tersisa setelah perbaikan label. Jumlah fitur TF-IDF: 27.202 kata dan frasa.
+
+### Isi folder `hasil/`
+
+| File | Isi |
+| --- | --- |
+| `train_clean.csv`, `val_clean.csv`, `test_clean.csv` | teks bersih dan label |
+| `log_perbaikan_label.csv` | catatan artikel yang dibuang atau diganti labelnya |
+| `fitur/X_train.npz`, `X_val.npz`, `X_test.npz` | matriks TF-IDF (format sparse) |
+| `fitur/y_train.npy`, `y_val.npy`, `y_test.npy` | label dalam bentuk angka |
+| `fitur/label_classes.json` | daftar nama kelas (urutan abjad = angka label) |
+| `fitur/tfidf_vectorizer.joblib` | vectorizer yang sudah dilatih, untuk teks baru |
+
+Data `test` adalah data uji akhir. Jangan dipakai untuk mencari pengaturan terbaik (tuning).
+
+## Limitasi
+
+- **Kualitas label.** Label berasal dari kata kunci pencarian, lalu diperbaiki dengan aturan berbasis judul dan ditinjau ulang. Pada pemeriksaan sampel acak 60 artikel, sekitar 3% jelas salah label dan 5% ambigu (mis. puting beliung vs cuaca ekstrem). Perkiraan ini kasar karena sampelnya kecil.
+- **Kelas tidak seimbang.** Setelah perbaikan label, jumlah per kelas tidak lagi sama. Kelas tsunami paling sedikit.
+- **Artikel kembar.** Artikel dari kejadian yang sama (mis. erupsi Anak Krakatau) bisa tersebar di train dan validasi, sehingga skor validasi bisa sedikit terlalu optimis.
+- **Bias kanal dan kejadian.** Label karhutla banyak berasal dari satu kanal institusi (Polda Riau), dan beberapa kejadian diliput banyak artikel. Model bisa ikut belajar gaya bahasa kanal atau kejadian tertentu, bukan hanya jenis bencananya.
+- **Data berita, bukan catatan kejadian.** Pola pada data mencerminkan cara liputan dan cara pengumpulan data, bukan frekuensi bencana yang sebenarnya.
+
 ## Catatan
 
-- `collect.py` dan `collect_test.py` memiliki pengaturan jumlah target, jeda permintaan, dan batas halaman di bagian awal file. Ubah pengaturan tersebut di sana jika diperlukan.
 - Pengumpulan data mengirim permintaan ke situs Detik.com. Gunakan secara wajar dan patuhi ketentuan penggunaan situs serta hak atas konten.
 - Folder `venv/` berisi pustaka lokal Python dan tidak perlu dipublikasikan.
