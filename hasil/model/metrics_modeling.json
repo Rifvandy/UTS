@@ -1,0 +1,203 @@
+{
+  "model_final": "BiLSTM + Attention (init Word2Vec)",
+  "validasi": [
+    {
+      "model": "BiLSTM + Attention (init Word2Vec)",
+      "materi": "P05-P06",
+      "val_accuracy": 0.9419,
+      "val_macro_f1": 0.9316,
+      "catatan": "epoch=9, param=1,399,147"
+    },
+    {
+      "model": "TF-IDF + Linear SVM",
+      "materi": "P02",
+      "val_accuracy": 0.9186,
+      "val_macro_f1": 0.9046,
+      "catatan": "C=0.3"
+    },
+    {
+      "model": "TF-IDF + Logistic Regression",
+      "materi": "P02",
+      "val_accuracy": 0.9186,
+      "val_macro_f1": 0.9021,
+      "catatan": "C=100"
+    },
+    {
+      "model": "Word2Vec CBOW (rata-rata) + LogReg",
+      "materi": "P04",
+      "val_accuracy": 0.9041,
+      "val_macro_f1": 0.892,
+      "catatan": "vektor dokumen = mean vektor kata"
+    },
+    {
+      "model": "LSA (SVD) + Logistic Regression",
+      "materi": "P02",
+      "val_accuracy": 0.907,
+      "val_macro_f1": 0.8912,
+      "catatan": "k=300"
+    },
+    {
+      "model": "BoW + Multinomial NB",
+      "materi": "P02",
+      "val_accuracy": 0.8924,
+      "val_macro_f1": 0.8764,
+      "catatan": "alpha=0.1"
+    },
+    {
+      "model": "Word2Vec Skip-gram (rata-rata) + LogReg",
+      "materi": "P04",
+      "val_accuracy": 0.8924,
+      "val_macro_f1": 0.8733,
+      "catatan": "vektor dokumen = mean vektor kata"
+    },
+    {
+      "model": "TF-IDF + Complement NB",
+      "materi": "P02",
+      "val_accuracy": 0.8953,
+      "val_macro_f1": 0.8663,
+      "catatan": "alpha=0.1"
+    },
+    {
+      "model": "Unigram LM per kelas (add-α)",
+      "materi": "P03",
+      "val_accuracy": 0.8837,
+      "val_macro_f1": 0.8655,
+      "catatan": "alpha=0.1"
+    },
+    {
+      "model": "Bigram LM per kelas (add-α)",
+      "materi": "P03",
+      "val_accuracy": 0.875,
+      "val_macro_f1": 0.8416,
+      "catatan": "alpha=0.01"
+    },
+    {
+      "model": "Aturan kata kunci",
+      "materi": "P01",
+      "val_accuracy": 0.8576,
+      "val_macro_f1": 0.8382,
+      "catatan": "hitung regex kata kunci"
+    },
+    {
+      "model": "LSTM",
+      "materi": "P05-P06",
+      "val_accuracy": 0.7238,
+      "val_macro_f1": 0.6769,
+      "catatan": "epoch=14, param=1,279,850"
+    },
+    {
+      "model": "RNN vanilla",
+      "materi": "P05-P06",
+      "val_accuracy": 0.4419,
+      "val_macro_f1": 0.3811,
+      "catatan": "epoch=11, param=1,191,530"
+    },
+    {
+      "model": "Kelas mayoritas",
+      "materi": "P01",
+      "val_accuracy": 0.1453,
+      "val_macro_f1": 0.0254,
+      "catatan": "selalu 'gempa'"
+    }
+  ],
+  "test": [
+    {
+      "model": "BiLSTM + Attention (init Word2Vec)",
+      "val_macro_f1": 0.9316,
+      "test_accuracy": 0.9293,
+      "test_macro_f1": 0.9247,
+      "selisih_val_test": 0.0069
+    },
+    {
+      "model": "TF-IDF + Linear SVM",
+      "val_macro_f1": 0.9046,
+      "test_accuracy": 0.947,
+      "test_macro_f1": 0.9422,
+      "selisih_val_test": -0.0376
+    },
+    {
+      "model": "TF-IDF + Logistic Regression",
+      "val_macro_f1": 0.9021,
+      "test_accuracy": 0.9329,
+      "test_macro_f1": 0.9285,
+      "selisih_val_test": -0.0264
+    },
+    {
+      "model": "Word2Vec CBOW (rata-rata) + LogReg",
+      "val_macro_f1": 0.892,
+      "test_accuracy": 0.8799,
+      "test_macro_f1": 0.8714,
+      "selisih_val_test": 0.0206
+    },
+    {
+      "model": "LSA (SVD) + Logistic Regression",
+      "val_macro_f1": 0.8912,
+      "test_accuracy": 0.9293,
+      "test_macro_f1": 0.924,
+      "selisih_val_test": -0.0328
+    },
+    {
+      "model": "BoW + Multinomial NB",
+      "val_macro_f1": 0.8764,
+      "test_accuracy": 0.9081,
+      "test_macro_f1": 0.9052,
+      "selisih_val_test": -0.0288
+    },
+    {
+      "model": "Word2Vec Skip-gram (rata-rata) + LogReg",
+      "val_macro_f1": 0.8733,
+      "test_accuracy": 0.9117,
+      "test_macro_f1": 0.9031,
+      "selisih_val_test": -0.0298
+    },
+    {
+      "model": "TF-IDF + Complement NB",
+      "val_macro_f1": 0.8663,
+      "test_accuracy": 0.9046,
+      "test_macro_f1": 0.8798,
+      "selisih_val_test": -0.0136
+    },
+    {
+      "model": "Unigram LM per kelas (add-α)",
+      "val_macro_f1": 0.8655,
+      "test_accuracy": 0.9046,
+      "test_macro_f1": 0.9012,
+      "selisih_val_test": -0.0357
+    },
+    {
+      "model": "Bigram LM per kelas (add-α)",
+      "val_macro_f1": 0.8416,
+      "test_accuracy": 0.8763,
+      "test_macro_f1": 0.864,
+      "selisih_val_test": -0.0223
+    },
+    {
+      "model": "Aturan kata kunci",
+      "val_macro_f1": 0.8382,
+      "test_accuracy": 0.8198,
+      "test_macro_f1": 0.779,
+      "selisih_val_test": 0.0592
+    },
+    {
+      "model": "LSTM",
+      "val_macro_f1": 0.6769,
+      "test_accuracy": 0.6678,
+      "test_macro_f1": 0.6403,
+      "selisih_val_test": 0.0367
+    },
+    {
+      "model": "RNN vanilla",
+      "val_macro_f1": 0.3811,
+      "test_accuracy": 0.364,
+      "test_macro_f1": 0.316,
+      "selisih_val_test": 0.0651
+    },
+    {
+      "model": "Kelas mayoritas",
+      "val_macro_f1": 0.0254,
+      "test_accuracy": 0.1625,
+      "test_macro_f1": 0.028,
+      "selisih_val_test": -0.0026
+    }
+  ]
+}
