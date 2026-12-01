@@ -1,0 +1,6 @@
+model,v1_validation_macro_f1,v2_groupCV_macro_f1,versi/pemilihan,v1_test_macro_f1,v2_test_macro_f1
+SVM,0.9046,0.9148671404696408,v1 holdout vs v2 grouped CV; test v2 eksploratif,0.9422,
+LR,0.9021,0.917225356759813,v1 holdout vs v2 grouped CV; test v2 eksploratif,0.9285,
+MNB,0.8764,0.8721214940250391,v1 holdout vs v2 grouped CV; test v2 eksploratif,0.9052,
+BiLSTM + Attention (init Word2Vec),0.9404314174350056,,v1 holdout vs v2 grouped CV; test v2 eksploratif,0.899179782068224,
+v2 final: LR,,0.917225356759813,v1 holdout vs v2 grouped CV; test v2 eksploratif,,0.9091373503382628

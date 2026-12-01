@@ -1,0 +1,4 @@
+model,cv_macro_f1,cv_std,params
+LR,0.917225356759813,0.0143819466758407,"{'tfidf__sublinear_tf': False, 'tfidf__ngram_range': (1, 2), 'tfidf__min_df': 2, 'tfidf__max_df': 0.8, 'clf__class_weight': 'balanced', 'clf__C': 10000}"
+SVM,0.9148671404696408,0.0115422106702518,"{'tfidf__sublinear_tf': True, 'tfidf__ngram_range': (1, 2), 'tfidf__min_df': 3, 'tfidf__max_df': 0.5, 'clf__class_weight': None, 'clf__C': 3}"
+MNB,0.8721214940250391,0.0171317934249919,"{'tfidf__ngram_range': (1, 2), 'tfidf__min_df': 2, 'tfidf__max_df': 0.5, 'clf__alpha': 0.05}"

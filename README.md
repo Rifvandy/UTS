@@ -10,24 +10,31 @@ Kategori: kebakaran, gempa, tsunami, banjir, longsor, karhutla, gunung meletus, 
 | --- | --- | --- |
 | 1. Pengumpulan data | Scraping artikel dari Detik.com | `scraping/`, hasilnya di `data/` |
 | 2. EDA, pre-processing, feature engineering | Memahami data, memperbaiki label, membersihkan teks, membagi data, membuat TF-IDF | `preprocessing/` |
-| 3. Modeling | Melatih dan membandingkan model | belum ada di repo ini |
+| 3. Modeling dan evaluasi | Membandingkan baseline, model klasik/neural, lalu evaluasi revisi v2 berbasis grouped CV | `modeling/` |
 
 ## Struktur repo
 
-```
+```text
 UTS/
-├── data/
-│   ├── berita_bersih.csv        # data train mentah (2000 artikel)
-│   └── berita_kandidat.csv      # data test mentah (300 artikel)
-├── scraping/                    # skrip pengumpulan data
-├── preprocessing/
-│   ├── UTS_NLP_EDA_Preprocessing_FeatureEngineering_ringkas.ipynb
-│   └── keputusan_label.csv      # keputusan perbaikan label (wajib ada)
-├── hasil/                       # keluaran notebook, siap dipakai untuk modeling
-└── README.md
+|-- data/                         # data mentah
+|-- scraping/                     # skrip pengumpulan data
+|-- preprocessing/                # EDA, preprocessing, feature engineering
+|-- modeling/                     # modeling dan evaluasi v1/v2
+|-- hasil/                        # data bersih, fitur, metrik, dan model
+`-- README.md
 ```
 
 Data mentah tidak pernah diubah. Semua perbaikan disimpan sebagai file baru di `hasil/`.
+
+## Tahap 3: Modeling dan evaluasi
+
+Notebook utama: [`modeling/UTS_NLP_Modeling_Klasifikasi_Berita_Bencana.ipynb`](modeling/UTS_NLP_Modeling_Klasifikasi_Berita_Bencana.ipynb). Notebook ini memuat perbandingan baseline, model klasik dan neural, evaluasi holdout v1, analisis kesalahan, serta stress test.
+
+Evaluasi revisi v2 dijalankan dari sel **TAHAP 13+** di notebook melalui [`modeling/evaluasi_v2.py`](modeling/evaluasi_v2.py). Skrip mengelompokkan judul yang mirip dan menjalankan tuning 5-fold `StratifiedGroupKFold` untuk SVM, Logistic Regression, dan Multinomial Naive Bayes. Artefak v2 tersimpan di `hasil/model/model_v2.joblib`; tabel CV dan perbandingan v1/v2 ada di `hasil/model/cv_v2.csv` dan `hasil/model/perbandingan_v1_v2.csv`.
+
+Hasil yang tercatat: Logistic Regression memperoleh macro-F1 grouped CV **0,9172 ± 0,0144** setelah perluasan C. Macro-F1 test yang dilaporkan adalah **0,9091** (bootstrap CI 95%: 0,8733–0,9393). Test sudah dibuka pada v1 dan sempat diperiksa untuk dua kandidat v2, sehingga angka test v2 bersifat eksploratif dan bukan evaluasi independen. Tahap neural CV multi-seed, ablation, CV LSA/Word2Vec, stress test sintetis yang diperluas, dan Cleanlab belum dijalankan; lihat limitasi pada bagian akhir notebook.
+
+Untuk menjalankan v2, gunakan environment dengan `numpy`, `pandas`, `scipy`, `scikit-learn`, `statsmodels`, `joblib`, dan `torch`. Cleanlab opsional untuk kandidat audit label (`pip install statsmodels cleanlab`); jika tidak tersedia, skrip menampilkan contoh confidence OOF terendah untuk tinjauan manual.
 
 ## Tahap 1: Pengumpulan data
 
