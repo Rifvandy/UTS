@@ -10,31 +10,31 @@
     {
       "model": "TF-IDF + Linear SVM",
       "val_accuracy": 0.9186,
-      "val_macro_f1": 0.9046,
-      "catatan": "C=0.3"
+      "val_macro_f1": 0.9031,
+      "catatan": "C=1"
     },
     {
       "model": "TF-IDF + Logistic Regression",
       "val_accuracy": 0.9186,
-      "val_macro_f1": 0.9021,
+      "val_macro_f1": 0.9022,
       "catatan": "C=100"
     },
     {
       "model": "Word2Vec CBOW (rata-rata) + LogReg",
       "val_accuracy": 0.9041,
-      "val_macro_f1": 0.892,
+      "val_macro_f1": 0.8911,
       "catatan": "vektor dokumen = mean vektor kata"
     },
     {
       "model": "LSA (SVD) + Logistic Regression",
-      "val_accuracy": 0.907,
-      "val_macro_f1": 0.8912,
+      "val_accuracy": 0.9041,
+      "val_macro_f1": 0.8874,
       "catatan": "k=300"
     },
     {
       "model": "BoW + Multinomial NB",
-      "val_accuracy": 0.8924,
-      "val_macro_f1": 0.8764,
+      "val_accuracy": 0.8953,
+      "val_macro_f1": 0.8809,
       "catatan": "alpha=0.1"
     },
     {
@@ -44,21 +44,21 @@
       "catatan": "vektor dokumen = mean vektor kata"
     },
     {
+      "model": "Unigram LM per kelas (add-α)",
+      "val_accuracy": 0.8866,
+      "val_macro_f1": 0.8697,
+      "catatan": "alpha=0.1"
+    },
+    {
       "model": "TF-IDF + Complement NB",
       "val_accuracy": 0.8953,
       "val_macro_f1": 0.8663,
       "catatan": "alpha=0.1"
     },
     {
-      "model": "Unigram LM per kelas (add-α)",
-      "val_accuracy": 0.8837,
-      "val_macro_f1": 0.8655,
-      "catatan": "alpha=0.1"
-    },
-    {
       "model": "Bigram LM per kelas (add-α)",
-      "val_accuracy": 0.875,
-      "val_macro_f1": 0.8416,
+      "val_accuracy": 0.8779,
+      "val_macro_f1": 0.8455,
       "catatan": "alpha=0.01"
     },
     {
@@ -96,66 +96,66 @@
     },
     {
       "model": "TF-IDF + Linear SVM",
-      "val_macro_f1": 0.9046,
-      "test_accuracy": 0.947,
-      "test_macro_f1": 0.9422,
-      "selisih_val_test": -0.0376
+      "val_macro_f1": 0.9031,
+      "test_accuracy": 0.9329,
+      "test_macro_f1": 0.9269,
+      "selisih_val_test": -0.0238
     },
     {
       "model": "TF-IDF + Logistic Regression",
-      "val_macro_f1": 0.9021,
-      "test_accuracy": 0.9329,
-      "test_macro_f1": 0.9285,
-      "selisih_val_test": -0.0264
+      "val_macro_f1": 0.9022,
+      "test_accuracy": 0.9293,
+      "test_macro_f1": 0.9205,
+      "selisih_val_test": -0.0183
     },
     {
       "model": "Word2Vec CBOW (rata-rata) + LogReg",
-      "val_macro_f1": 0.892,
+      "val_macro_f1": 0.8911,
       "test_accuracy": 0.8799,
       "test_macro_f1": 0.8714,
-      "selisih_val_test": 0.0206
+      "selisih_val_test": 0.0197
     },
     {
       "model": "LSA (SVD) + Logistic Regression",
-      "val_macro_f1": 0.8912,
-      "test_accuracy": 0.9293,
-      "test_macro_f1": 0.924,
-      "selisih_val_test": -0.0328
+      "val_macro_f1": 0.8874,
+      "test_accuracy": 0.9258,
+      "test_macro_f1": 0.9182,
+      "selisih_val_test": -0.0308
     },
     {
       "model": "BoW + Multinomial NB",
-      "val_macro_f1": 0.8764,
-      "test_accuracy": 0.9081,
-      "test_macro_f1": 0.9052,
-      "selisih_val_test": -0.0288
+      "val_macro_f1": 0.8809,
+      "test_accuracy": 0.9011,
+      "test_macro_f1": 0.8973,
+      "selisih_val_test": -0.0165
     },
     {
       "model": "Word2Vec Skip-gram (rata-rata) + LogReg",
       "val_macro_f1": 0.8733,
-      "test_accuracy": 0.9117,
-      "test_macro_f1": 0.9031,
-      "selisih_val_test": -0.0298
+      "test_accuracy": 0.9046,
+      "test_macro_f1": 0.8974,
+      "selisih_val_test": -0.024
+    },
+    {
+      "model": "Unigram LM per kelas (add-α)",
+      "val_macro_f1": 0.8697,
+      "test_accuracy": 0.9081,
+      "test_macro_f1": 0.9049,
+      "selisih_val_test": -0.0352
     },
     {
       "model": "TF-IDF + Complement NB",
       "val_macro_f1": 0.8663,
-      "test_accuracy": 0.9046,
-      "test_macro_f1": 0.8798,
-      "selisih_val_test": -0.0136
-    },
-    {
-      "model": "Unigram LM per kelas (add-α)",
-      "val_macro_f1": 0.8655,
-      "test_accuracy": 0.9046,
-      "test_macro_f1": 0.9012,
-      "selisih_val_test": -0.0357
+      "test_accuracy": 0.8975,
+      "test_macro_f1": 0.8721,
+      "selisih_val_test": -0.0059
     },
     {
       "model": "Bigram LM per kelas (add-α)",
-      "val_macro_f1": 0.8416,
-      "test_accuracy": 0.8763,
-      "test_macro_f1": 0.864,
-      "selisih_val_test": -0.0223
+      "val_macro_f1": 0.8455,
+      "test_accuracy": 0.8693,
+      "test_macro_f1": 0.8593,
+      "selisih_val_test": -0.0138
     },
     {
       "model": "Aturan kata kunci",

@@ -1,6 +1,6 @@
-model,v1_validation_macro_f1,v2_groupCV_macro_f1,versi/pemilihan,v1_test_macro_f1,v2_test_macro_f1
-SVM,0.9046,0.9148671404696408,v1 holdout vs v2 grouped CV; test v2 eksploratif,0.9422,
-LR,0.9021,0.917225356759813,v1 holdout vs v2 grouped CV; test v2 eksploratif,0.9285,
-MNB,0.8764,0.8721214940250391,v1 holdout vs v2 grouped CV; test v2 eksploratif,0.9052,
-BiLSTM + Attention (init Word2Vec),0.9404314174350056,,v1 holdout vs v2 grouped CV; test v2 eksploratif,0.899179782068224,
-v2 final: LR,,0.917225356759813,v1 holdout vs v2 grouped CV; test v2 eksploratif,,0.9091373503382628
+model,v1_val_macro_f1,v2_groupCV_macro_f1,v1_test_macro_f1,v2_test_macro_f1 (eksploratif)
+TF-IDF + Linear SVM,0.9031012572513569,0.9179423247788311,0.9268630998506018,
+TF-IDF + Logistic Regression,0.9022107049012289,0.91727707435022,0.9205476223123282,
+BoW + Multinomial NB,0.8808527458713439,0.8636841006444105,0.8973434693798377,
+BiLSTM + Attention (init Word2Vec) (v1 final),0.9404314174350057,,0.899179782068224,
+v2 final: SVM,,0.9179423247788311,,0.9022338978603056
